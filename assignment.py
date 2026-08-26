@@ -39,7 +39,7 @@ def distance_traveled(v0: Q[u.m/u.s], a: Q[u.m/u.s**2], t: Q[u.s]) -> Q[u.m]:
 def kinetic_energy(m: Q[u.kg], v: Q[u.m/u.s]) -> Q[u.J]:
     """Return the kinetic energy of an object.
     """
-    raise NotImplementedError("Implement kinetic_energy")
+    return (1/2) * m * v**2
 
 
 def free_fall_height(
@@ -50,17 +50,17 @@ def free_fall_height(
 ) -> Q[u.m]:
     """Return the height of an object in vertical motion.
     """
-    raise NotImplementedError("Implement free_fall_height")
+    return y0 + v0*t - (1/2)*g*t**2
 
 
 
 def projectile_range(v0, th0, g = EARTH_GRAVITY):
     """Return the ideal range of a projectile launched and landing at the same height.
     """
-    raise NotImplementedError("Implement projectile_range")
+    return (v0**2 * sin(2*th0)) / g
 
 
 def quadratic_solver(a: float, b, c) -> tuple[float, float]:
     """Return the two roots of a quadratic equation.
     """
-    raise NotImplementedError("Implement quadratic_solver")
+    return (-b + sqrt(b**2 - 4*a*c)) / (2*a), (-b - sqrt(b**2 - 4*a*c)) / (2*a)
